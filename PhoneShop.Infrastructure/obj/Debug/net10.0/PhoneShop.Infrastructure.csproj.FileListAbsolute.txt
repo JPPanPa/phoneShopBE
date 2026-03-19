@@ -1,0 +1,16 @@
+C:\Users\Admin\Desktop\PhoneShopAPI\PhoneShop.Infrastructure\bin\Debug\net10.0\PhoneShop.Infrastructure.deps.json
+C:\Users\Admin\Desktop\PhoneShopAPI\PhoneShop.Infrastructure\bin\Debug\net10.0\PhoneShop.Infrastructure.dll
+C:\Users\Admin\Desktop\PhoneShopAPI\PhoneShop.Infrastructure\bin\Debug\net10.0\PhoneShop.Infrastructure.pdb
+C:\Users\Admin\Desktop\PhoneShopAPI\PhoneShop.Infrastructure\bin\Debug\net10.0\PhoneShop.Core.dll
+C:\Users\Admin\Desktop\PhoneShopAPI\PhoneShop.Infrastructure\bin\Debug\net10.0\PhoneShop.Core.pdb
+C:\Users\Admin\Desktop\PhoneShopAPI\PhoneShop.Infrastructure\obj\Debug\net10.0\PhoneShop.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\Admin\Desktop\PhoneShopAPI\PhoneShop.Infrastructure\obj\Debug\net10.0\PhoneShop.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\Desktop\PhoneShopAPI\PhoneShop.Infrastructure\obj\Debug\net10.0\PhoneShop.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\Admin\Desktop\PhoneShopAPI\PhoneShop.Infrastructure\obj\Debug\net10.0\PhoneShop.Infrastructure.AssemblyInfo.cs
+C:\Users\Admin\Desktop\PhoneShopAPI\PhoneShop.Infrastructure\obj\Debug\net10.0\PhoneShop.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Desktop\PhoneShopAPI\PhoneShop.Infrastructure\obj\Debug\net10.0\PhoneShop.Infrastructure.sourcelink.json
+C:\Users\Admin\Desktop\PhoneShopAPI\PhoneShop.Infrastructure\obj\Debug\net10.0\PhoneSho.3F490885.Up2Date
+C:\Users\Admin\Desktop\PhoneShopAPI\PhoneShop.Infrastructure\obj\Debug\net10.0\PhoneShop.Infrastructure.dll
+C:\Users\Admin\Desktop\PhoneShopAPI\PhoneShop.Infrastructure\obj\Debug\net10.0\refint\PhoneShop.Infrastructure.dll
+C:\Users\Admin\Desktop\PhoneShopAPI\PhoneShop.Infrastructure\obj\Debug\net10.0\PhoneShop.Infrastructure.pdb
+C:\Users\Admin\Desktop\PhoneShopAPI\PhoneShop.Infrastructure\obj\Debug\net10.0\ref\PhoneShop.Infrastructure.dll

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="PhoneShop.API/PhoneShop.API.csproj" />
+  <Project Path="PhoneShop.Application/PhoneShop.Application.csproj" />
+  <Project Path="PhoneShop.Core/PhoneShop.Core.csproj" />
+  <Project Path="PhoneShop.Infrastructure/PhoneShop.Infrastructure.csproj" />
+</Solution>
