@@ -2,7 +2,6 @@
 
 > Project mẫu: Cửa hàng bán điện thoại  
 > Stack: **.NET 10 Web API + PostgreSQL + EF Core**  
-> Design Patterns: **Repository Pattern, Dependency Injection**
 
 ---
 
