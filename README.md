@@ -43,97 +43,78 @@ PhoneShop/
 ```
 
 ---
+# PhoneShop
+bổ sung thêm:
 
-## Hướng dẫn chạy
+- Repository Pattern
+- Unit of Work có transaction
+- Dependency Injection tách theo layer
+- Inventory history
+- Order status transition rule
+- Low stock report
+- Dashboard report
+- Validate nghiệp vụ chặt hơn
 
-### 1. Tạo Database PostgreSQL
-Sau đó chạy file `database.sql` trong pgAdmin hoặc psql:
+## Cấu trúc
 
+- `PhoneShop.Core`: entities, DTOs, interfaces, exceptions
+- `PhoneShop.Application`: business services, application DI
+- `PhoneShop.Infrastructure`: DbContext, repositories, unit of work, infrastructure DI
+- `PhoneShop.API`: controllers, middleware, swagger
 
-### 2. Cập nhật Connection String
+## Tính năng chính
 
-Mở `PhoneShop.API/appsettings.json`, sửa:
+### Danh mục
+- CRUD danh mục
+- Không cho xóa danh mục nếu còn sản phẩm đang hoạt động
+- Trả về số lượng sản phẩm theo danh mục
 
-```json
-"DefaultConnection
-```
+### Sản phẩm
+- CRUD sản phẩm
+- Soft delete
+- Tìm kiếm theo tên/mô tả
+- Lọc theo danh mục
+- Danh sách sản phẩm sắp hết hàng
 
-### 3. Cài NuGet packages
+### Khách hàng
+- CRUD khách hàng
+- Kiểm tra trùng số điện thoại
+- Kiểm tra trùng email
 
-```bash
-dotnet add PhoneShop.Infrastructure package Microsoft.EntityFrameworkCore
-dotnet add PhoneShop.Infrastructure package Npgsql.EntityFrameworkCore.PostgreSQL
-dotnet add PhoneShop.API package Swashbuckle.AspNetCore
-```
+### Đơn hàng
+- Tạo đơn hàng
+- Gộp sản phẩm trùng nhau trong cùng đơn
+- Kiểm tra tồn kho
+- Trừ kho khi tạo đơn
+- Hoàn kho khi hủy đơn
+- Chặn hủy lặp nhiều lần
+- Kiểm soát luồng chuyển trạng thái:
+  - Pending -> Confirmed | Cancelled
+  - Confirmed -> Shipping | Cancelled
+  - Shipping -> Completed
 
-### 4. Chạy project
+### Kho
+- Điều chỉnh tồn kho tăng/giảm
+- Lưu lịch sử biến động kho
 
-```bash
-cd PhoneShop.API
-dotnet run
-```
-Mở Swagger
----
+### Báo cáo
+- Dashboard tổng quan
+- Báo cáo doanh thu theo ngày
 
-## API Endpoints
+## API mới thêm
 
-### Categories
-| Method | URL | Mô tả |
-|--------|-----|-------|
-| GET    | /api/categories | Lấy tất cả danh mục |
-| GET    | /api/categories/{id} | Lấy danh mục theo ID |
-| POST   | /api/categories | Tạo danh mục |
-| PUT    | /api/categories/{id} | Cập nhật danh mục |
-| DELETE | /api/categories/{id} | Xóa danh mục |
+- `GET /api/products/low-stock?threshold=5`
+- `GET /api/orders/status/{status}`
+- `PATCH /api/products/{productId}/inventory/adjust`
+- `GET /api/products/{productId}/inventory/history`
+- `GET /api/reports/dashboard?lowStockThreshold=5`
+- `GET /api/reports/sales-summary?from=2026-03-01&to=2026-03-31`
 
-### Products
-| Method | URL | Mô tả |
-|--------|-----|-------|
-| GET    | /api/products | Lấy tất cả sản phẩm |
-| GET    | /api/products/{id} | Lấy sản phẩm theo ID |
-| GET    | /api/products/search?keyword=iphone | Tìm kiếm |
-| GET    | /api/products/category/{categoryId} | Theo danh mục |
-| POST   | /api/products | Tạo sản phẩm |
-| PUT    | /api/products/{id} | Cập nhật sản phẩm |
-| DELETE | /api/products/{id} | Xóa (soft delete) |
+## Chạy project
 
-### Customers
-| Method | URL | Mô tả |
-|--------|-----|-------|
-| GET    | /api/customers | Lấy tất cả khách hàng |
-| GET    | /api/customers/{id} | Lấy theo ID |
-| POST   | /api/customers | Tạo khách hàng |
-| PUT    | /api/customers/{id} | Cập nhật |
+1. Tạo database PostgreSQL.
+2. Chạy file `database.sql`.
+3. Sửa connection string trong `PhoneShop.API/appsettings.json`.
+4. Restore package rồi chạy API.
+5. Mở Swagger ở `/`.
 
-### Orders
-| Method | URL | Mô tả |
-|--------|-----|-------|
-| GET    | /api/orders | Lấy tất cả đơn hàng |
-| GET    | /api/orders/{id} | Lấy đơn hàng + chi tiết |
-| GET    | /api/orders/customer/{customerId} | Đơn theo khách |
-| POST   | /api/orders | Tạo đơn hàng mới |
-| PATCH  | /api/orders/{id}/status | Cập nhật trạng thái |
-| PATCH  | /api/orders/{id}/cancel | Hủy đơn |
-
----
-
-## Design Patterns giải thích
-
-### Repository Pattern
-- Mỗi entity có một repository riêng (IProductRepository, IOrderRepository,...)
-- `Repository<T>` là generic base, các repo cụ thể kế thừa và mở rộng thêm
-
-### Unit of Work
-- `IUnitOfWork` gom tất cả repository
-- Mọi thay đổi DB đều commit 1 lần qua `SaveChangesAsync()`
-- Đảm bảo tính nhất quán (transaction): ví dụ khi tạo Order phải đồng thời trừ stock và lưu order_items
-
----
-
-##  Trạng thái đơn hàng
-
-```
-Pending → Confirmed → Shipping → Completed
-                ↓
-           Cancelled (trước khi Completed)
-```

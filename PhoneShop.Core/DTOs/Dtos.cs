@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PhoneShop.Core.DTOs;
 
-//CATEGORY DTOs
 public class CategoryDto
 {
     public Guid Id { get; set; }
@@ -23,7 +22,6 @@ public class CreateCategoryDto
 
 public class UpdateCategoryDto : CreateCategoryDto { }
 
-//PRODUCT DTOs
 public class ProductDto
 {
     public Guid Id { get; set; }
@@ -48,7 +46,7 @@ public class CreateProductDto
     public string? Description { get; set; }
 
     [Required]
-    [Range(0, double.MaxValue, ErrorMessage = "Giá phải >= 0")]
+    [Range(0.01, double.MaxValue, ErrorMessage = "Giá phải > 0")]
     public decimal Price { get; set; }
 
     [Range(0, int.MaxValue, ErrorMessage = "Tồn kho phải >= 0")]
@@ -66,7 +64,6 @@ public class UpdateProductDto : CreateProductDto
     public bool IsActive { get; set; } = true;
 }
 
-//CUSTOMER DTOs
 public class CustomerDto
 {
     public Guid Id { get; set; }
@@ -98,7 +95,6 @@ public class CreateCustomerDto
 
 public class UpdateCustomerDto : CreateCustomerDto { }
 
-//ORDER DTOs
 public class OrderDto
 {
     public Guid Id { get; set; }
@@ -149,7 +145,50 @@ public class UpdateOrderStatusDto
     public string Status { get; set; } = string.Empty;
 }
 
-//API Response Wrapper
+public class StockAdjustmentDto
+{
+    [Range(1, int.MaxValue, ErrorMessage = "Số lượng điều chỉnh phải >= 1")]
+    public int Quantity { get; set; }
+
+    [Required]
+    public string Action { get; set; } = string.Empty; // "increase" hoặc "decrease"
+
+    [MaxLength(255)]
+    public string? Note { get; set; }
+}
+
+public class InventoryTransactionDto
+{
+    public Guid Id { get; set; }
+    public Guid ProductId { get; set; }
+    public string ProductName { get; set; } = string.Empty;
+    public int QuantityChange { get; set; }
+    public int StockBefore { get; set; }
+    public int StockAfter { get; set; }
+    public string TransactionType { get; set; } = string.Empty;
+    public string? Note { get; set; }
+    public Guid? ReferenceId { get; set; }
+    public DateTime CreatedAt { get; set; }
+}
+
+public class SalesSummaryDto
+{
+    public DateTime Date { get; set; }
+    public int OrderCount { get; set; }
+    public decimal Revenue { get; set; }
+}
+
+public class DashboardSummaryDto
+{
+    public int TotalProducts { get; set; }
+    public int ActiveProducts { get; set; }
+    public int TotalCustomers { get; set; }
+    public int TotalOrders { get; set; }
+    public int PendingOrders { get; set; }
+    public decimal TotalRevenue { get; set; }
+    public IEnumerable<ProductDto> LowStockProducts { get; set; } = [];
+}
+
 public class ApiResponse<T>
 {
     public bool Success { get; set; }

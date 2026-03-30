@@ -8,6 +8,7 @@ public interface IProductService
     Task<ProductDto?> GetByIdAsync(Guid id);
     Task<IEnumerable<ProductDto>> SearchAsync(string keyword);
     Task<IEnumerable<ProductDto>> GetByCategoryAsync(Guid categoryId);
+    Task<IEnumerable<ProductDto>> GetLowStockAsync(int threshold);
     Task<ProductDto> CreateAsync(CreateProductDto dto);
     Task<ProductDto> UpdateAsync(Guid id, UpdateProductDto dto);
     Task DeleteAsync(Guid id);
@@ -35,7 +36,20 @@ public interface IOrderService
     Task<IEnumerable<OrderDto>> GetAllAsync();
     Task<OrderDto?> GetByIdAsync(Guid id);
     Task<IEnumerable<OrderDto>> GetByCustomerAsync(Guid customerId);
+    Task<IEnumerable<OrderDto>> GetByStatusAsync(string status);
     Task<OrderDto> CreateAsync(CreateOrderDto dto);
     Task<OrderDto> UpdateStatusAsync(Guid id, string status);
     Task CancelAsync(Guid id);
+}
+
+public interface IInventoryService
+{
+    Task<ProductDto> AdjustStockAsync(Guid productId, StockAdjustmentDto dto);
+    Task<IEnumerable<InventoryTransactionDto>> GetHistoryByProductAsync(Guid productId);
+}
+
+public interface IReportService
+{
+    Task<DashboardSummaryDto> GetDashboardAsync(int lowStockThreshold);
+    Task<IEnumerable<SalesSummaryDto>> GetSalesSummaryAsync(DateTime? from, DateTime? to);
 }

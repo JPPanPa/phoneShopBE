@@ -5,21 +5,21 @@ using PhoneShop.Core.Exceptions;
 
 namespace PhoneShop.API.Middleware;
 
-/// <summary>
 /// Middleware bắt tất cả exception toàn cục,
 /// trả về response chuẩn ApiResponse thay vì lỗi 500 mặc định.
-/// </summary>
 public class ExceptionMiddleware
 {
     private readonly RequestDelegate _next;
     private readonly ILogger<ExceptionMiddleware> _logger;
 
+    /// Khởi tạo middleware với pipeline tiếp theo và logger.
     public ExceptionMiddleware(RequestDelegate next, ILogger<ExceptionMiddleware> logger)
     {
         _next = next;
         _logger = logger;
     }
 
+    /// Thực thi middleware, bắt mọi exception phát sinh trong pipeline.
     public async Task InvokeAsync(HttpContext context)
     {
         try
@@ -33,6 +33,7 @@ public class ExceptionMiddleware
         }
     }
 
+    /// Xử lý exception thành ApiResponse chuẩn và trả về JSON.
     private static async Task HandleExceptionAsync(HttpContext context, Exception ex)
     {
         context.Response.ContentType = "application/json";

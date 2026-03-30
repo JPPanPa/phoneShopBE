@@ -1,5 +1,30 @@
 namespace PhoneShop.Core.Entities;
 
+public static class OrderStatuses
+{
+    public const string Pending = "Pending";
+    public const string Confirmed = "Confirmed";
+    public const string Shipping = "Shipping";
+    public const string Completed = "Completed";
+    public const string Cancelled = "Cancelled";
+
+    public static readonly IReadOnlyCollection<string> All =
+    [
+        Pending,
+        Confirmed,
+        Shipping,
+        Completed,
+        Cancelled
+    ];
+}
+
+public static class InventoryTransactionTypes
+{
+    public const string StockAdjustment = "StockAdjustment";
+    public const string OrderCreated = "OrderCreated";
+    public const string OrderCancelled = "OrderCancelled";
+}
+
 public class Category
 {
     public Guid Id { get; set; } = Guid.NewGuid();
@@ -23,6 +48,7 @@ public class Product
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
     public Category? Category { get; set; }
     public ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
+    public ICollection<InventoryTransaction> InventoryTransactions { get; set; } = new List<InventoryTransaction>();
 }
 
 public class Customer
@@ -42,7 +68,7 @@ public class Order
     public Guid CustomerId { get; set; }
     public DateTime OrderDate { get; set; } = DateTime.UtcNow;
     public decimal TotalAmount { get; set; }
-    public string Status { get; set; } = "Pending";
+    public string Status { get; set; } = OrderStatuses.Pending;
     public string? Note { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
@@ -59,5 +85,19 @@ public class OrderItem
     public decimal UnitPrice { get; set; }
     public decimal Subtotal => Quantity * UnitPrice;
     public Order? Order { get; set; }
+    public Product? Product { get; set; }
+}
+
+public class InventoryTransaction
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public Guid ProductId { get; set; }
+    public int QuantityChange { get; set; }
+    public int StockBefore { get; set; }
+    public int StockAfter { get; set; }
+    public string TransactionType { get; set; } = InventoryTransactionTypes.StockAdjustment;
+    public string? Note { get; set; }
+    public Guid? ReferenceId { get; set; }
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public Product? Product { get; set; }
 }

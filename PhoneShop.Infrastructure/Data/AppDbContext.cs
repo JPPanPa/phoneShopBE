@@ -3,6 +3,7 @@ using PhoneShop.Core.Entities;
 
 namespace PhoneShop.Infrastructure.Data;
 
+// DbContext cho ứng dụng PhoneShop, cấu hình các bảng và quan hệ với Entity Framework Core.
 public class AppDbContext : DbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
@@ -12,12 +13,12 @@ public class AppDbContext : DbContext
     public DbSet<Customer> Customers => Set<Customer>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+    public DbSet<InventoryTransaction> InventoryTransactions => Set<InventoryTransaction>();
 
     protected override void OnModelCreating(ModelBuilder mb)
     {
         base.OnModelCreating(mb);
 
-        //  Category 
         mb.Entity<Category>(e =>
         {
             e.ToTable("categories");
@@ -29,7 +30,6 @@ public class AppDbContext : DbContext
             e.HasIndex(x => x.Name).IsUnique();
         });
 
-        //  Product 
         mb.Entity<Product>(e =>
         {
             e.ToTable("products");
@@ -51,7 +51,6 @@ public class AppDbContext : DbContext
              .OnDelete(DeleteBehavior.Restrict);
         });
 
-        //  Customer 
         mb.Entity<Customer>(e =>
         {
             e.ToTable("customers");
@@ -59,13 +58,13 @@ public class AppDbContext : DbContext
             e.Property(x => x.Id).HasColumnName("id");
             e.Property(x => x.FullName).HasColumnName("full_name").HasMaxLength(100).IsRequired();
             e.Property(x => x.Phone).HasColumnName("phone").HasMaxLength(20).IsRequired();
-            e.Property(x => x.Email).HasColumnName("email");
+            e.Property(x => x.Email).HasColumnName("email").HasMaxLength(150);
             e.Property(x => x.Address).HasColumnName("address");
             e.Property(x => x.CreatedAt).HasColumnName("created_at");
             e.HasIndex(x => x.Phone).IsUnique();
+            e.HasIndex(x => x.Email).IsUnique();
         });
 
-        //  Order 
         mb.Entity<Order>(e =>
         {
             e.ToTable("orders");
@@ -85,7 +84,6 @@ public class AppDbContext : DbContext
              .OnDelete(DeleteBehavior.Restrict);
         });
 
-        //  OrderItem 
         mb.Entity<OrderItem>(e =>
         {
             e.ToTable("order_items");
@@ -95,7 +93,7 @@ public class AppDbContext : DbContext
             e.Property(x => x.ProductId).HasColumnName("product_id");
             e.Property(x => x.Quantity).HasColumnName("quantity");
             e.Property(x => x.UnitPrice).HasColumnName("unit_price").HasColumnType("numeric(15,2)");
-            e.Ignore(x => x.Subtotal); // computed in DB
+            e.Ignore(x => x.Subtotal);
 
             e.HasOne(x => x.Order)
              .WithMany(o => o.OrderItems)
@@ -104,6 +102,26 @@ public class AppDbContext : DbContext
 
             e.HasOne(x => x.Product)
              .WithMany(p => p.OrderItems)
+             .HasForeignKey(x => x.ProductId)
+             .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        mb.Entity<InventoryTransaction>(e =>
+        {
+            e.ToTable("inventory_transactions");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.ProductId).HasColumnName("product_id");
+            e.Property(x => x.QuantityChange).HasColumnName("quantity_change");
+            e.Property(x => x.StockBefore).HasColumnName("stock_before");
+            e.Property(x => x.StockAfter).HasColumnName("stock_after");
+            e.Property(x => x.TransactionType).HasColumnName("transaction_type").HasMaxLength(50).IsRequired();
+            e.Property(x => x.Note).HasColumnName("note");
+            e.Property(x => x.ReferenceId).HasColumnName("reference_id");
+            e.Property(x => x.CreatedAt).HasColumnName("created_at");
+
+            e.HasOne(x => x.Product)
+             .WithMany(p => p.InventoryTransactions)
              .HasForeignKey(x => x.ProductId)
              .OnDelete(DeleteBehavior.Restrict);
         });

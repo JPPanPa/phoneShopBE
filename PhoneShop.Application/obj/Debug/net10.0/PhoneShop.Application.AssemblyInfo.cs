@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PhoneShop.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9e8f7f89d674db136799e35080b933f9109ca621")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0aef0a267bf58a90add84084da3437c2cb76f46b")]
 [assembly: System.Reflection.AssemblyProductAttribute("PhoneShop.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PhoneShop.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

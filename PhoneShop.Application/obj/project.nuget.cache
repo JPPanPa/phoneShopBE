@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "7n6Z6NsLfmk=",
+  "dgSpecHash": "fM2QQzce7TM=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Admin\\Desktop\\PhoneShopAPI\\PhoneShop.Application\\PhoneShop.Application.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "C:\\Users\\Admin\\Desktop\\PhoneShop\\PhoneShop.Application\\PhoneShop.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Admin\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.0\\microsoft.extensions.dependencyinjection.abstractions.10.0.0.nupkg.sha512"
+  ],
   "logs": []
 }

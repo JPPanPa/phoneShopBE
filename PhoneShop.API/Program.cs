@@ -1,27 +1,16 @@
-using Microsoft.EntityFrameworkCore;
 using PhoneShop.API.Middleware;
-using PhoneShop.Application.Services;
-using PhoneShop.Core.Interfaces;
-using PhoneShop.Core.Interfaces.Services;
-using PhoneShop.Infrastructure.Data;
-using PhoneShop.Infrastructure.UnitOfWork;
+using PhoneShop.Application.Extensions;
+using PhoneShop.Infrastructure.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ===== Database (PostgreSQL + EF Core) =====
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+// Đăng ký DI: tầng hạ tầng, DB, UnitOfWork và repositories
+builder.Services.AddInfrastructure(builder.Configuration);
 
-// ===== DI: Unit of Work =====
-builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+// Đăng ký DI: dịch vụ ứng dụng và logic nghiệp vụ
+builder.Services.AddApplication();
 
-// ===== DI: Services =====
-builder.Services.AddScoped<ICategoryService, CategoryService>();
-builder.Services.AddScoped<IProductService, ProductService>();
-builder.Services.AddScoped<ICustomerService, CustomerService>();
-builder.Services.AddScoped<IOrderService, OrderService>();
-
-// ===== Controllers + Swagger =====
+// Đăng ký controller, OpenAPI và Swagger
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
@@ -30,29 +19,30 @@ builder.Services.AddSwaggerGen(c =>
     {
         Title = "PhoneShop API",
         Version = "v1",
-        Description = "API cửa hàng bán điện thoại"
+        Description = "API cửa hàng bán điện thoại với Repository, Unit of Work, DI, Inventory và Reporting"
     });
 });
 
-// ===== CORS =====
+// Cấu hình CORS cho phép mọi nguồn, header và phương thức
 builder.Services.AddCors(opt =>
-    opt.AddDefaultPolicy(p =>
-        p.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod()));
+    opt.AddDefaultPolicy(p => p.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod()));
 
 var app = builder.Build();
 
-// ===== Middleware pipeline =====
+// Middleware bắt lỗi toàn cục và trả về ApiResponse chuẩn
 app.UseMiddleware<ExceptionMiddleware>();
+
+// Kích hoạt CORS
 app.UseCors();
 
+// Bật Swagger và giao diện người dùng Swagger UI
 app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
     c.SwaggerEndpoint("/swagger/v1/swagger.json", "PhoneShop API v1");
-    c.RoutePrefix = string.Empty; // Swagger hiện tại http://localhost:5203/
+    c.RoutePrefix = string.Empty;
 });
 
 app.UseAuthorization();
 app.MapControllers();
-
 app.Run();

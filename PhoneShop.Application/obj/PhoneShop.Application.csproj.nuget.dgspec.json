@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Admin\\Desktop\\PhoneShopAPI\\PhoneShop.Application\\PhoneShop.Application.csproj": {}
+    "C:\\Users\\Admin\\Desktop\\PhoneShop\\PhoneShop.Application\\PhoneShop.Application.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Admin\\Desktop\\PhoneShopAPI\\PhoneShop.Application\\PhoneShop.Application.csproj": {
+    "C:\\Users\\Admin\\Desktop\\PhoneShop\\PhoneShop.Application\\PhoneShop.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Admin\\Desktop\\PhoneShopAPI\\PhoneShop.Application\\PhoneShop.Application.csproj",
+        "projectUniqueName": "C:\\Users\\Admin\\Desktop\\PhoneShop\\PhoneShop.Application\\PhoneShop.Application.csproj",
         "projectName": "PhoneShop.Application",
-        "projectPath": "C:\\Users\\Admin\\Desktop\\PhoneShopAPI\\PhoneShop.Application\\PhoneShop.Application.csproj",
+        "projectPath": "C:\\Users\\Admin\\Desktop\\PhoneShop\\PhoneShop.Application\\PhoneShop.Application.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Admin\\Desktop\\PhoneShopAPI\\PhoneShop.Application\\obj\\",
+        "outputPath": "C:\\Users\\Admin\\Desktop\\PhoneShop\\PhoneShop.Application\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -26,8 +26,8 @@
           "net10.0": {
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\Admin\\Desktop\\PhoneShopAPI\\PhoneShop.Core\\PhoneShop.Core.csproj": {
-                "projectPath": "C:\\Users\\Admin\\Desktop\\PhoneShopAPI\\PhoneShop.Core\\PhoneShop.Core.csproj"
+              "C:\\Users\\Admin\\Desktop\\PhoneShop\\PhoneShop.Core\\PhoneShop.Core.csproj": {
+                "projectPath": "C:\\Users\\Admin\\Desktop\\PhoneShop\\PhoneShop.Core\\PhoneShop.Core.csproj"
               }
             }
           }
@@ -47,6 +47,12 @@
       "frameworks": {
         "net10.0": {
           "targetAlias": "net10.0",
+          "dependencies": {
+            "Microsoft.Extensions.DependencyInjection.Abstractions": {
+              "target": "Package",
+              "version": "[10.0.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -341,14 +347,14 @@
         }
       }
     },
-    "C:\\Users\\Admin\\Desktop\\PhoneShopAPI\\PhoneShop.Core\\PhoneShop.Core.csproj": {
+    "C:\\Users\\Admin\\Desktop\\PhoneShop\\PhoneShop.Core\\PhoneShop.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Admin\\Desktop\\PhoneShopAPI\\PhoneShop.Core\\PhoneShop.Core.csproj",
+        "projectUniqueName": "C:\\Users\\Admin\\Desktop\\PhoneShop\\PhoneShop.Core\\PhoneShop.Core.csproj",
         "projectName": "PhoneShop.Core",
-        "projectPath": "C:\\Users\\Admin\\Desktop\\PhoneShopAPI\\PhoneShop.Core\\PhoneShop.Core.csproj",
+        "projectPath": "C:\\Users\\Admin\\Desktop\\PhoneShop\\PhoneShop.Core\\PhoneShop.Core.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Admin\\Desktop\\PhoneShopAPI\\PhoneShop.Core\\obj\\",
+        "outputPath": "C:\\Users\\Admin\\Desktop\\PhoneShop\\PhoneShop.Core\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config"

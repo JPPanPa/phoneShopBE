@@ -1,40 +1,75 @@
+using Microsoft.EntityFrameworkCore.Storage;
 using PhoneShop.Core.Interfaces;
 using PhoneShop.Core.Interfaces.Repositories;
 using PhoneShop.Infrastructure.Data;
-using PhoneShop.Infrastructure.Repositories;
 
-namespace PhoneShop.Infrastructure.UnitOfWork;
+namespace PhoneShop.Infrastructure.Persistence;
 
-/// <summary>
-/// UnitOfWork: quản lý tất cả repository, đảm bảo mọi thay đổi
-/// được commit trong 1 transaction duy nhất.
-/// </summary>
 public class UnitOfWork : IUnitOfWork
 {
     private readonly AppDbContext _ctx;
+    private readonly IProductRepository _products;
+    private readonly ICategoryRepository _categories;
+    private readonly ICustomerRepository _customers;
+    private readonly IOrderRepository _orders;
+    private readonly IInventoryTransactionRepository _inventoryTransactions;
+    private IDbContextTransaction? _transaction;
 
-    private IProductRepository? _products;
-    private ICategoryRepository? _categories;
-    private ICustomerRepository? _customers;
-    private IOrderRepository? _orders;
+    public UnitOfWork(
+        AppDbContext ctx,
+        IProductRepository products,
+        ICategoryRepository categories,
+        ICustomerRepository customers,
+        IOrderRepository orders,
+        IInventoryTransactionRepository inventoryTransactions)
+    {
+        _ctx = ctx;
+        _products = products;
+        _categories = categories;
+        _customers = customers;
+        _orders = orders;
+        _inventoryTransactions = inventoryTransactions;
+    }
 
-    public UnitOfWork(AppDbContext ctx) => _ctx = ctx;
+    public IProductRepository Products => _products;
+    public ICategoryRepository Categories => _categories;
+    public ICustomerRepository Customers => _customers;
+    public IOrderRepository Orders => _orders;
+    public IInventoryTransactionRepository InventoryTransactions => _inventoryTransactions;
 
-    // Lazy init: chỉ tạo repository khi cần (tối ưu memory)
-    public IProductRepository Products
-        => _products ??= new ProductRepository(_ctx);
+    public async Task BeginTransactionAsync()
+    {
+        if (_transaction is not null)
+            return;
 
-    public ICategoryRepository Categories
-        => _categories ??= new CategoryRepository(_ctx);
+        _transaction = await _ctx.Database.BeginTransactionAsync();
+    }
 
-    public ICustomerRepository Customers
-        => _customers ??= new CustomerRepository(_ctx);
+    public async Task CommitTransactionAsync()
+    {
+        if (_transaction is null)
+            return;
 
-    public IOrderRepository Orders
-        => _orders ??= new OrderRepository(_ctx);
+        await _transaction.CommitAsync();
+        await _transaction.DisposeAsync();
+        _transaction = null;
+    }
 
-    public async Task<int> SaveChangesAsync()
-        => await _ctx.SaveChangesAsync();
+    public async Task RollbackTransactionAsync()
+    {
+        if (_transaction is null)
+            return;
 
-    public void Dispose() => _ctx.Dispose();
+        await _transaction.RollbackAsync();
+        await _transaction.DisposeAsync();
+        _transaction = null;
+    }
+
+    public Task<int> SaveChangesAsync() => _ctx.SaveChangesAsync();
+
+    public void Dispose()
+    {
+        _transaction?.Dispose();
+        _ctx.Dispose();
+    }
 }
